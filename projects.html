@@ -4,26 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- FAVICON -->
     <link
       rel="icon"
       type="image/x-icon"
       href="assets/image/favicon-norton.ico"
     />
 
-    <title>Vitor Norton │ Desenvolvedor Fullstack</title>
+    <title>Vitor Norton │ Projetos</title>
     <meta
       name="description"
-      content="Norton Developer: Soluções digitais personalizadas para elevar sua presença online. Criação de sites, otimização de SEO, e-commerce e muito mais. Transforme suas ideias digitais em realidade com Norton Developer."
+      content="Projetos desenvolvidos por Vitor Norton - Desenvolvedor Fullstack. Soluções digitais reais para clientes reais."
     />
 
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/responsividade.css" />
+    <link rel="stylesheet" href="assets/css/projects-improved.css" />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
-    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -32,19 +28,11 @@
       referrerpolicy="no-referrer"
     />
 
-    <!--AOS CSS-->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
     />
 
-    <!--EmailJS-->
-    <script
-      type="text/javascript"
-      src="https://cdn.emailjs.com/sdk/2.3.2/email.min.js"
-    ></script>
-
-    <!-- Google tag (gtag.js) -->
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-80XVHS2NWN"
@@ -55,7 +43,6 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
       gtag("config", "G-80XVHS2NWN");
     </script>
   </head>
@@ -63,7 +50,6 @@
   <body>
     <div class="loader"></div>
 
-    <!--Start HEADER-->
     <header id="header" class="header">
       <div class="container-header">
         <div class="logo">
@@ -80,15 +66,17 @@
             <li><a href="index.html" class="fade-left">INÍCIO</a></li>
             <li><a href="about.html" class="fade-up">SOBRE</a></li>
             <li><a href="services.html" class="fade-right">SERVIÇOS</a></li>
-            <li><a href="projects.html" class="fade-down">PROJETOS</a></li>
+            <li>
+              <a href="projects.html" class="fade-down active-nav">PROJETOS</a>
+            </li>
+            <li>
+              <a href="certificates.html" class="fade-left">CERTIFICADOS</a>
+            </li>
             <li><a href="contact.html" class="fade-left">CONTATO</a></li>
           </ul>
         </div>
       </div>
     </header>
-    <!--End HEADER-->
-
-    <!--Start Section Projects-->
     <section id="projects" class="projects">
       <div class="container-projects">
         <div class="headline" data-aos="fade-up" data-aos-delay="100">
@@ -96,65 +84,104 @@
           <h1>Alguns projetos</h1>
         </div>
 
+        <div class="proj-filters" data-aos="fade-up" data-aos-delay="130">
+          <button class="proj-filter-btn active" data-filter="all">
+            Todos
+          </button>
+          <button class="proj-filter-btn" data-filter="institucional">
+            Institucional
+          </button>
+          <button class="proj-filter-btn" data-filter="landing">
+            Landing Page
+          </button>
+          <button class="proj-filter-btn" data-filter="ecommerce">
+            E-Commerce
+          </button>
+          <button class="proj-filter-btn" data-filter="saas">SaaS</button>
+          <button class="proj-filter-btn" data-filter="onepage">
+            One Page
+          </button>
+        </div>
+
         <div class="content-projects">
-          <div class="cards-projects">
-            <!--Card Projeto 1-->
-            <div class="card-project" data-aos="zoom-in" data-aos-delay="150">
+          <div class="cards-projects" id="projects-grid">
+            <div
+              class="card-project"
+              data-category="institucional"
+              data-aos="zoom-in"
+              data-aos-delay="150"
+            >
               <div class="img-project">
                 <img
                   class="project-image"
                   src="assets/image/projeto-RB.png"
-                  alt="bnd logistics"
+                  alt="Bandeirantes Diagnosticos"
                 />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-RB.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
               </div>
-
               <div class="content-card">
                 <div class="text-project">
+                  <div class="proj-type-badge">Institucional</div>
                   <h2>Bandeirantes Diagnosticos</h2>
-                  <span>Institucional</span>
                   <p>
-                    Experiência do paciente simplificada onde você agenda exames
-                    e acessa resultados facilmente, tudo integrado a sistemas
-                    internos para um serviço online rápido e intuitivo.
+                    Agendamento de exames e acesso a resultados integrado a
+                    sistemas internos, com serviço rápido e intuitivo.
                   </p>
                 </div>
                 <div class="cta-project">
                   <div class="tag-project">
-                    <i class="fab fa-html5"></i>
-                    <i class="fab fa-css3-alt"></i>
-                    <i class="fab fa-js"></i>
-                    <i class="fab fa-wordpress"></i>
+                    <i class="fab fa-html5" title="HTML5"></i>
+                    <i class="fab fa-css3-alt" title="CSS3"></i>
+                    <i class="fab fa-js" title="JavaScript"></i>
+                    <i class="fab fa-wordpress" title="WordPress"></i>
                   </div>
                   <div class="btn-project">
                     <a
                       href="https://www.bandeirantesdiagnosticos.com.br/"
                       target="_blank"
-                      >Acesse o site</a
                     >
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-            <!--Card Projeto 1-->
 
-            <!--Card Projeto 2-->
-            <div class="card-project" data-aos="zoom-in" data-aos-delay="200">
+            <div
+              class="card-project"
+              data-category="institucional"
+              data-aos="zoom-in"
+              data-aos-delay="200"
+            >
               <div class="img-project">
                 <img
                   class="project-image"
                   src="assets/image/projeto-CBdoBEM.png"
+                  alt="Clube do BEM"
                 />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-CBdoBEM.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
               </div>
-
               <div class="content-card">
                 <div class="text-project">
+                  <div class="proj-type-badge">Blog • Institucional</div>
                   <h2>Clube do BEM</h2>
-                  <span>Blog • Institucional</span>
                   <p>
-                    Projeto que otimiza a contratação de planos e a gestão de
-                    mensalidades em clube de benefícios de saúde, com um site
-                    que facilita e agiliza a experiência digital, tornando-a
-                    clara e segura.
+                    Contratação de planos e gestão de mensalidades para clube de
+                    saúde, com experiência digital clara e segura.
                   </p>
                 </div>
                 <div class="cta-project">
@@ -165,33 +192,42 @@
                     <i class="fab fa-wordpress"></i>
                   </div>
                   <div class="btn-project">
-                    <a href="https://www.oclubeddobem.com.br" target="_blank"
-                      >Acesse o site</a
-                    >
+                    <a href="https://www.oclubeddobem.com.br" target="_blank">
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-            <!--Card Projeto 2-->
 
-            <!--Card Projeto 3-->
-            <div class="card-project" data-aos="zoom-in" data-aos-delay="200">
+            <div
+              class="card-project"
+              data-category="landing"
+              data-aos="zoom-in"
+              data-aos-delay="200"
+            >
               <div class="img-project">
                 <img
                   class="project-image"
                   src="assets/image/Projeto-Enigma.png"
-                  alt="projeto 3"
+                  alt="Agência Enigma"
                 />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/Projeto-Enigma.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
               </div>
-
               <div class="content-card">
                 <div class="text-project">
+                  <div class="proj-type-badge">Landing page</div>
                   <h2>Agência Enigma</h2>
-                  <span>Landing page</span>
                   <p>
-                    Presença digital estratégica que transmite autoridade e
-                    atrai clientes, focada em conversão, velocidade,
-                    responsividade e impacto visual.
+                    Presença digital estratégica com foco em conversão,
+                    velocidade, responsividade e impacto visual.
                   </p>
                 </div>
                 <div class="cta-project">
@@ -202,86 +238,90 @@
                     <i class="fab fa-wordpress"></i>
                   </div>
                   <div class="btn-project">
-                    <a href="https://www.agenciaenigma.com.br/" target="_blank"
-                      >Acesse o site</a
-                    >
+                    <a href="https://www.agenciaenigma.com.br/" target="_blank">
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-            <!--Card Projeto 2-->
 
-            <div class="chevron-down">
-              <img src="assets/image/scroll-icon.png" alt="image" />
-            </div>
-
-            <!--Card Projeto 4-->
-            <div class="card-project" data-aos="zoom-in" data-aos-delay="300">
+            <div
+              class="card-project"
+              data-category="onepage"
+              data-aos="zoom-in"
+              data-aos-delay="300"
+            >
               <div class="img-project">
                 <img
                   class="project-image"
                   src="assets/image/Projeto-Clima.png"
-                  alt="copfy"
+                  alt="Vai Chover?"
                 />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/Projeto-Clima.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
               </div>
-
               <div class="content-card">
                 <div class="text-project">
+                  <div class="proj-type-badge">One Page • API</div>
                   <h2>Vai Chover?</h2>
-                  <span>One Page</span>
                   <p>
-                    Moderno e responsivo que oferece consulta de clima em tempo
-                    real, com previsão horária e semanal, apresentando
-                    temperatura, umidade e vento, acessível por pesquisa ou
-                    geolocalização.
+                    Consulta de clima em tempo real com previsão horária e
+                    semanal, temperatura, umidade e geolocalização.
                   </p>
                 </div>
                 <div class="cta-project">
                   <div class="tag-project">
                     <i class="fab fa-html5"></i>
                     <i class="fab fa-css3-alt"></i>
-                    <div class="api-icons-wrapper">
-                      <i
-                        class="fa-solid fa-chevron-left"
-                        style="margin-right: 0px"
-                      ></i>
-                      <p>/API</p>
-                      <i
-                        class="fa-solid fa-chevron-right"
-                        style="margin-right: 5px"
-                      ></i>
-                    </div>
+                    <span class="api-chip">&lt;/API&gt;</span>
                   </div>
                   <div class="btn-project">
                     <a
                       href="https://vitornorton.github.io/Vai-Chover/"
                       target="_blank"
-                      >Acesse o site</a
                     >
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-            <!--Card Projeto 4-->
 
-            <!--Card Projeto 5-->
-            <div class="card-project" data-aos="zoom-in" data-aos-delay="350">
+            <div
+              class="card-project"
+              data-category="ecommerce"
+              data-aos="zoom-in"
+              data-aos-delay="350"
+            >
               <div class="img-project">
                 <img
                   class="project-image"
                   src="assets/image/projeto-Bree.png"
-                  alt="Helo Fernandes"
+                  alt="Bree Maquiagem"
                 />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-Bree.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
               </div>
-
               <div class="content-card">
                 <div class="text-project">
+                  <div class="proj-type-badge">E-Commerce</div>
                   <h2>Bree Maquiagem</h2>
-                  <span>E-Commerce</span>
                   <p>
-                    Plataforma intuitiva e rápida que impulsiona revendedoras de
-                    maquiagem no Brasil, facilitando a compra de kits e o início
-                    autônomo da revenda.
+                    Plataforma para revendedoras de maquiagem, facilitando
+                    compra de kits e início autônomo da revenda.
                   </p>
                 </div>
                 <div class="cta-project">
@@ -290,35 +330,43 @@
                     <i class="fab fa-css3-alt"></i>
                     <i class="fab fa-js"></i>
                   </div>
-
                   <div class="btn-project">
-                    <a href="https://breemaquiagem.com.br/" target="_blank"
-                      >Acesse o site</a
-                    >
+                    <a href="https://breemaquiagem.com.br/" target="_blank">
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-            <!--Card Projeto 5-->
 
-            <!--Card Projeto 6-->
-            <div class="card-project" data-aos="zoom-in" data-aos-delay="400">
+            <div
+              class="card-project"
+              data-category="landing"
+              data-aos="zoom-in"
+              data-aos-delay="400"
+            >
               <div class="img-project">
                 <img
                   class="project-image"
                   src="assets/image/projeto-Naturalle.png"
                   alt="Naturalle"
                 />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-Naturalle.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
               </div>
-
               <div class="content-card">
                 <div class="text-project">
+                  <div class="proj-type-badge">Landing Page</div>
                   <h2>Naturalle</h2>
-                  <span>Landing Page</span>
                   <p>
-                    Este site direciona o cliente ao WhatsApp, focando no
-                    atendimento rápido e personalizado conforme a categoria de
-                    produto que ele escolher.
+                    Site que direciona o cliente ao WhatsApp com atendimento
+                    rápido e personalizado por categoria de produto.
                   </p>
                 </div>
                 <div class="cta-project">
@@ -329,33 +377,42 @@
                     <i class="fab fa-wordpress"></i>
                   </div>
                   <div class="btn-project">
-                    <a href="naturalleexpress.com.br" target="_blank"
-                      >Acesse o site</a
-                    >
+                    <a href="https://naturalleexpress.com.br" target="_blank">
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-            <!--Card Projeto 6-->
 
-            <!--Card Projeto 7-->
-            <div class="card-project" data-aos="zoom-in" data-aos-delay="400">
+            <div
+              class="card-project"
+              data-category="saas"
+              data-aos="zoom-in"
+              data-aos-delay="400"
+            >
               <div class="img-project">
                 <img
                   class="project-image"
                   src="assets/image/projeto-trimup.png"
                   alt="TrimUP"
                 />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-trimup.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
               </div>
-
               <div class="content-card">
                 <div class="text-project">
+                  <div class="proj-type-badge">SaaS</div>
                   <h2>TrimUP</h2>
-                  <span>SaaS</span>
                   <p>
-                    Aplicação web para barbearia que gerencia agendamentos de
-                    serviços, permitindo que você agende seu corte de cabelo de
-                    onde estiver, com total facilidade e conforto.
+                    Aplicação web para barbearia com agendamento de serviços de
+                    qualquer lugar, fácil e confortável.
                   </p>
                 </div>
                 <div class="cta-project">
@@ -366,32 +423,42 @@
                     <i class="fa-solid fa-laptop-code"></i>
                   </div>
                   <div class="btn-project">
-                    <a href="naturalleexpress.com.br" target="_blank"
-                      >Acesse o site</a
-                    >
+                    <a href="#" target="_blank">
+                      Em breve <i class="fa-solid fa-clock"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-            <!--Card Projeto 7-->
 
-            <!--Card Projeto 8-->
-            <div class="card-project" data-aos="zoom-in" data-aos-delay="400">
+            <div
+              class="card-project"
+              data-category="saas"
+              data-aos="zoom-in"
+              data-aos-delay="400"
+            >
               <div class="img-project">
                 <img
                   class="project-image"
                   src="assets/image/projeto-turios.png"
                   alt="Turios"
                 />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-turios.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
               </div>
-
               <div class="content-card">
                 <div class="text-project">
+                  <div class="proj-type-badge">SaaS • IA</div>
                   <h2>Turios</h2>
-                  <span>SaaS</span>
                   <p>
-                    Micro-SaaS construído para automatizar e profissionalizar o
-                    atendimento via WhatsApp utilizando inteligência artificial.
+                    Micro-SaaS para automatizar e profissionalizar o atendimento
+                    via WhatsApp com inteligência artificial.
                   </p>
                 </div>
                 <div class="cta-project">
@@ -403,30 +470,285 @@
                     <i class="fa-solid fa-laptop-code"></i>
                   </div>
                   <div class="btn-project">
-                    <a href="https://turios-ia.vercel.app/" target="_blank"
-                      >Acesse o site</a
-                    >
+                    <a href="https://turios-ia.vercel.app/" target="_blank">
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-            <!--Card Projeto 8-->
+
+            <div
+              class="card-project"
+              data-category="saas"
+              data-aos="zoom-in"
+              data-aos-delay="700"
+            >
+              <div class="img-project">
+                <img
+                  class="project-image"
+                  src="assets/image/projeto-sistema-juridico.png"
+                  alt="Sistema de Gestão Jurídica"
+                />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-sistema-juridico.png, assets/image/Relatorios.png, assets/image/kanban.png, assets/image/Portal do cliente - 2.png, assets/image/Portal do cliente - 1.png, assets/image/one drive.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="content-card">
+                <div class="text-project">
+                  <div class="proj-type-badge">SaaS • CRM</div>
+                  <h2>Portal de Gestão Jurídica</h2>
+                  <p>
+                    Plataforma completa com controle de processos via Kanban,
+                    integração e gestão de documentos, automação de tarefas por
+                    e-mail e portal exclusivo para o cliente acompanhar os
+                    status.
+                  </p>
+                </div>
+                <div class="cta-project">
+                  <div class="tag-project">
+                    <i class="fab fa-react"></i>
+                    <i class="fab fa-js"></i>
+                    <i class="fa-solid fa-database"></i>
+                    <i class="fa-solid fa-folder-tree"></i>
+                  </div>
+                  <div class="btn-project">
+                    <a href="#" target="_blank">
+                      Acesse o sistema <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-project"
+              data-category="landing"
+              data-aos="zoom-in"
+              data-aos-delay="500"
+            >
+              <div class="img-project">
+                <img
+                  class="project-image"
+                  src="assets/image/projeto-adv-saude.png"
+                  alt="Defesa do Consumidor - Plano de Saúde"
+                />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-adv-saude.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="content-card">
+                <div class="text-project">
+                  <div class="proj-type-badge">Landing Page</div>
+                  <h2>Revisão de Plano de Saúde</h2>
+                  <p>
+                    Página estratégica de alta conversão desenvolvida para
+                    captar clientes prejudicados por reajustes abusivos em
+                    planos de saúde.
+                  </p>
+                </div>
+                <div class="cta-project">
+                  <div class="tag-project">
+                    <i class="fab fa-html5"></i>
+                    <i class="fab fa-css3-alt"></i>
+                    <i class="fab fa-js"></i>
+                  </div>
+                  <div class="btn-project">
+                    <a
+                      href="https://lp.andradevitor.com.br/psaude"
+                      target="_blank"
+                    >
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-project"
+              data-category="landing"
+              data-aos="zoom-in"
+              data-aos-delay="550"
+            >
+              <div class="img-project">
+                <img
+                  class="project-image"
+                  src="assets/image/projeto-adv-voo.png"
+                  alt="Indenização por Voos"
+                />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-adv-voo.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="content-card">
+                <div class="text-project">
+                  <div class="proj-type-badge">Landing Page</div>
+                  <h2>Indenização Aérea Express</h2>
+                  <p>
+                    Landing page ágil e direta focada na dor do usuário.
+                    Facilita o contato imediato de passageiros que sofreram com
+                    atrasos ou cancelamentos de voos.
+                  </p>
+                </div>
+                <div class="cta-project">
+                  <div class="tag-project">
+                    <i class="fab fa-html5"></i>
+                    <i class="fab fa-css3-alt"></i>
+                    <i class="fab fa-js"></i>
+                  </div>
+                  <div class="btn-project">
+                    <a
+                      href="https://lp.andradevitor.com.br/voo"
+                      target="_blank"
+                    >
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-project"
+              data-category="institucional"
+              data-aos="zoom-in"
+              data-aos-delay="600"
+            >
+              <div class="img-project">
+                <img
+                  class="project-image"
+                  src="assets/image/projeto-andrade-adv.png"
+                  alt="Andrade Advocacia Especializada"
+                />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-andrade-adv.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="content-card">
+                <div class="text-project">
+                  <div class="proj-type-badge">Institucional</div>
+                  <h2>Andrade Advocacia</h2>
+                  <p>
+                    Site institucional completo com design que transmite
+                    autoridade e segurança. Apresenta o corpo jurídico e todas
+                    as áreas de atuação do escritório.
+                  </p>
+                </div>
+                <div class="cta-project">
+                  <div class="tag-project">
+                    <i class="fab fa-html5"></i>
+                    <i class="fab fa-css3-alt"></i>
+                    <i class="fab fa-js"></i>
+                    <i class="fab fa-react"></i>
+                  </div>
+                  <div class="btn-project">
+                    <a href="https://andradevitor.com.br/" target="_blank">
+                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-project"
+              data-category="saas"
+              data-aos="zoom-in"
+              data-aos-delay="650"
+            >
+              <div class="img-project">
+                <img
+                  class="project-image"
+                  src="assets/image/projeto-meetzap.png"
+                  alt="App MeetZap"
+                />
+                <div class="img-overlay">
+                  <button
+                    class="overlay-btn open-gallery-btn"
+                    data-images="assets/image/projeto-meetzap.png"
+                  >
+                    <i class="fa-solid fa-images"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="content-card">
+                <div class="text-project">
+                  <div class="proj-type-badge">SaaS • PWA</div>
+                  <h2>MeetZap</h2>
+                  <p>
+                    PWA multiplataforma (Web, Play Store e App Store) para
+                    encontros por vídeo. Conta com radar de festas locais e
+                    matchmaking em tempo real para aproximar pessoas.
+                  </p>
+                </div>
+                <div class="cta-project">
+                  <div class="tag-project">
+                    <i class="fab fa-react"></i>
+                    <i class="fab fa-js"></i>
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <i class="fa-solid fa-video"></i>
+                  </div>
+                  <div class="btn-project">
+                    <a href="http://meetzap.live/" target="_blank">
+                      Acesse o app <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <div class="proj-empty" id="proj-empty" style="display: none">
+          <i class="fa-solid fa-folder-open"></i>
+          <p>Nenhum projeto nessa categoria ainda.</p>
         </div>
       </div>
     </section>
-    <!--End Section Projects-->
+    <div id="gallery-modal" class="gallery-modal">
+      <span class="close-modal"><i class="fa-solid fa-times"></i></span>
+      <button class="gallery-nav prev-img">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <div class="gallery-content">
+        <img id="gallery-image" src="" alt="Preview" />
+        <div class="gallery-counter">
+          <span id="current-img-idx">1</span> /
+          <span id="total-img-idx">1</span>
+        </div>
+      </div>
+      <button class="gallery-nav next-img">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
 
-    <!--Footer-->
     <footer class="footer">
       <p>
         Todos os direitos reservados<br />Desenvolvido
         <span class="destaque">Vitor Norton│Dev.</span>
       </p>
     </footer>
-    <!--End Footer-->
-
-    <!--Scripts-->
     <script src="assets/js/imageScroll.js"></script>
     <script src="assets/js/menu.js"></script>
     <script src="assets/js/headerAnimation.js"></script>
@@ -435,35 +757,95 @@
     <script src="assets/js/changePagesAnimation.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script>
-      AOS.init();
-    </script>
+      AOS.init({ once: true });
 
-    <!-- Modal -->
-    <div id="imageModal" class="modal">
-      <span class="close">&times;</span>
-      <img class="modal-content" id="modalImage" />
-    </div>
+      // Lógica de Filtros
+      const filterBtns = document.querySelectorAll(".proj-filter-btn");
+      const projCards = document.querySelectorAll(".card-project");
+      const emptyState = document.getElementById("proj-empty");
 
-    <script>
-      document.querySelectorAll(".project-image").forEach((img) => {
-        img.addEventListener("click", function () {
-          const modal = document.getElementById("imageModal");
-          const modalImg = document.getElementById("modalImage");
-          modal.style.display = "block";
-          modalImg.src = this.src;
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.dataset.filter;
+          let visible = 0;
+
+          projCards.forEach((card) => {
+            const cat = card.dataset.category;
+            if (filter === "all" || cat === filter) {
+              card.style.display = "flex";
+              card.style.animation = "fadeInProj 0.3s ease forwards";
+              visible++;
+            } else {
+              card.style.display = "none";
+            }
+          });
+
+          emptyState.style.display = visible === 0 ? "flex" : "none";
         });
       });
 
-      document.querySelector(".close").onclick = function () {
-        document.getElementById("imageModal").style.display = "none";
+      // Lógica da Galeria (Modal Carrossel)
+      const modal = document.getElementById("gallery-modal");
+      const galleryImg = document.getElementById("gallery-image");
+      const currentIdxEl = document.getElementById("current-img-idx");
+      const totalIdxEl = document.getElementById("total-img-idx");
+      const prevBtn = document.querySelector(".prev-img");
+      const nextBtn = document.querySelector(".next-img");
+
+      let currentImages = [];
+      let currentIndex = 0;
+
+      document.querySelectorAll(".open-gallery-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const rawData = btn.getAttribute("data-images");
+          if (!rawData) return;
+
+          currentImages = rawData.split(",").map((img) => img.trim());
+          currentIndex = 0;
+
+          updateGallery();
+          modal.classList.add("show");
+        });
+      });
+
+      function updateGallery() {
+        galleryImg.src = currentImages[currentIndex];
+        currentIdxEl.textContent = currentIndex + 1;
+        totalIdxEl.textContent = currentImages.length;
+
+        // Esconde as setas se houver apenas uma imagem
+        const navDisplay = currentImages.length > 1 ? "block" : "none";
+        prevBtn.style.display = navDisplay;
+        nextBtn.style.display = navDisplay;
+      }
+
+      nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        updateGallery();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        currentIndex =
+          (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateGallery();
+      });
+
+      // Fechar modal
+      document.querySelector(".close-modal").onclick = () =>
+        modal.classList.remove("show");
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.classList.remove("show");
       };
 
-      window.onclick = function (event) {
-        const modal = document.getElementById("imageModal");
-        if (event.target === modal) {
-          modal.style.display = "none";
-        }
-      };
+      // Fechar com a tecla ESC
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("show"))
+          modal.classList.remove("show");
+      });
     </script>
   </body>
 </html>
