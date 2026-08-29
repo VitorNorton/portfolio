@@ -22,6 +22,25 @@
     <link rel="stylesheet" href="assets/css/responsividade.css" />
     <link rel="stylesheet" href="assets/css/projects-improved.css" />
 
+    <!-- I18N (carregar depois do CSS e antes do body) -->
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://vitornorton.com.br/projects.html?lang=pt"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://vitornorton.com.br/projects.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://vitornorton.com.br/projects.html"
+    />
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/i18n.js"></script>
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -49,7 +68,7 @@
     </script>
   </head>
 
-  <body>
+  <body data-i18n-page="projects">
     <div class="loader"></div>
 
     <header id="header" class="header">
@@ -59,22 +78,85 @@
             >Vitor Norton <span class="destaque">│Dev.</span></a
           >
         </div>
-        <div class="menu-icon">
-          <i class="fa-solid fa-bars"></i>
+        <div class="header-actions">
+          <div class="lang-dropdown">
+            <button
+              type="button"
+              class="lang-current"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Idioma / Language"
+              aria-label="Idioma / Language"
+            >
+              <span class="lang-flag"></span>
+              <i class="fa-solid fa-chevron-down lang-caret"></i>
+            </button>
+            <div class="lang-menu">
+              <button
+                type="button"
+                class="lang-option"
+                data-lang="pt"
+                title="Português"
+                aria-label="Português"
+                data-i18n-attr="title:lang.pt;aria-label:lang.pt"
+              >
+                <span class="lang-flag" data-flag="pt"></span>
+              </button>
+              <button
+                type="button"
+                class="lang-option"
+                data-lang="en"
+                title="English"
+                aria-label="English"
+                data-i18n-attr="title:lang.en;aria-label:lang.en"
+              >
+                <span class="lang-flag" data-flag="en"></span>
+              </button>
+            </div>
+          </div>
+          <div class="menu-icon">
+            <i class="fa-solid fa-bars"></i>
+          </div>
         </div>
         <div id="menu" class="menu-navegacao">
           <i class="fa-solid fa-times close-icon"></i>
           <ul class="lista-navegacao">
-            <li><a href="index.html" class="fade-left">INÍCIO</a></li>
-            <li><a href="about.html" class="fade-up">SOBRE</a></li>
-            <li><a href="services.html" class="fade-right">SERVIÇOS</a></li>
             <li>
-              <a href="projects.html" class="fade-down active-nav">PROJETOS</a>
+              <a href="index.html" class="fade-left" data-i18n="nav.home"
+                >INÍCIO</a
+              >
             </li>
             <li>
-              <a href="certificates.html" class="fade-left">CERTIFICADOS</a>
+              <a href="about.html" class="fade-up" data-i18n="nav.about"
+                >SOBRE</a
+              >
             </li>
-            <li><a href="contact.html" class="fade-left">CONTATO</a></li>
+            <li>
+              <a href="services.html" class="fade-right" data-i18n="nav.services"
+                >SERVIÇOS</a
+              >
+            </li>
+            <li>
+              <a
+                href="projects.html"
+                class="fade-down active-nav"
+                data-i18n="nav.projects"
+                >PROJETOS</a
+              >
+            </li>
+            <li>
+              <a
+                href="certificates.html"
+                class="fade-left"
+                data-i18n="nav.certificates"
+                >CERTIFICADOS</a
+              >
+            </li>
+            <li>
+              <a href="contact.html" class="fade-left" data-i18n="nav.contact"
+                >CONTATO</a
+              >
+            </li>
           </ul>
         </div>
       </div>
@@ -82,28 +164,62 @@
     <section id="projects" class="projects">
       <div class="container-projects">
         <div class="headline" data-aos="fade-up" data-aos-delay="100">
-          <span class="destaque">Veja soluções reais</span>
-          <h1>Alguns projetos</h1>
+          <span class="destaque" data-i18n="projects.eyebrow"
+            >Veja soluções reais</span
+          >
+          <h1 data-i18n="projects.title">Alguns projetos</h1>
         </div>
 
         <div class="proj-filters" data-aos="fade-up" data-aos-delay="130">
-          <button class="proj-filter-btn active" data-filter="all">
+          <button
+            class="proj-filter-btn active"
+            data-filter="all"
+            data-i18n="projects.filters.all"
+          >
             Todos
           </button>
-          <button class="proj-filter-btn" data-filter="institucional">
+          <button
+            class="proj-filter-btn"
+            data-filter="institucional"
+            data-i18n="projects.filters.institucional"
+          >
             Institucional
           </button>
-          <button class="proj-filter-btn" data-filter="landing">
+          <button
+            class="proj-filter-btn"
+            data-filter="landing"
+            data-i18n="projects.filters.landing"
+          >
             Landing Page
           </button>
-          <button class="proj-filter-btn" data-filter="ecommerce">
+          <button
+            class="proj-filter-btn"
+            data-filter="ecommerce"
+            data-i18n="projects.filters.ecommerce"
+          >
             E-Commerce
           </button>
-          <button class="proj-filter-btn" data-filter="saas">SaaS</button>
-          <button class="proj-filter-btn" data-filter="onepage">
+          <button
+            class="proj-filter-btn"
+            data-filter="saas"
+            data-i18n="projects.filters.saas"
+          >
+            SaaS
+          </button>
+          <button
+            class="proj-filter-btn"
+            data-filter="onepage"
+            data-i18n="projects.filters.onepage"
+          >
             One Page
           </button>
-          <button class="proj-filter-btn" data-filter="app">App</button>
+          <button
+            class="proj-filter-btn"
+            data-filter="app"
+            data-i18n="projects.filters.app"
+          >
+            App
+          </button>
         </div>
 
         <div class="content-projects">
@@ -131,9 +247,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">Institucional</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.institucional"
+                  >
+                    Institucional
+                  </div>
                   <h2>Bandeirantes Diagnosticos</h2>
-                  <p>
+                  <p data-i18n="projects.items.bandeirantes.desc">
                     Agendamento de exames e acesso a resultados integrado a
                     sistemas internos, com serviço rápido e intuitivo.
                   </p>
@@ -150,7 +271,8 @@
                       href="https://www.bandeirantesdiagnosticos.com.br/"
                       target="_blank"
                     >
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -180,9 +302,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">Blog • Institucional</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.blogInstitucional"
+                  >
+                    Blog • Institucional
+                  </div>
                   <h2>Clube do BEM</h2>
-                  <p>
+                  <p data-i18n="projects.items.clubeBem.desc">
                     Contratação de planos e gestão de mensalidades para clube de
                     saúde, com experiência digital clara e segura.
                   </p>
@@ -196,7 +323,8 @@
                   </div>
                   <div class="btn-project">
                     <a href="https://www.oclubeddobem.com.br" target="_blank">
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -226,9 +354,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">Landing page</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.landing"
+                  >
+                    Landing page
+                  </div>
                   <h2>Agência Enigma</h2>
-                  <p>
+                  <p data-i18n="projects.items.enigma.desc">
                     Presença digital estratégica com foco em conversão,
                     velocidade, responsividade e impacto visual.
                   </p>
@@ -242,7 +375,8 @@
                   </div>
                   <div class="btn-project">
                     <a href="https://www.agenciaenigma.com.br/" target="_blank">
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -272,9 +406,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">One Page • API</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.onepageApi"
+                  >
+                    One Page • API
+                  </div>
                   <h2>Vai Chover?</h2>
-                  <p>
+                  <p data-i18n="projects.items.vaiChover.desc">
                     Consulta de clima em tempo real com previsão horária e
                     semanal, temperatura, umidade e geolocalização.
                   </p>
@@ -290,14 +429,16 @@
                       href="https://vitornorton.github.io/Vai-Chover/"
                       target="_blank"
                     >
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                     <a
                       href="https://www.behance.net/gallery/229995657/VaiChover"
                       target="_blank"
                       class="btn-behance"
                     >
-                      <i class="fab fa-behance"></i> Ver design
+                      <i class="fab fa-behance"></i>
+                      <span data-i18n="projects.cta.design">Ver design</span>
                     </a>
                   </div>
                 </div>
@@ -327,9 +468,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">E-Commerce</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.ecommerce"
+                  >
+                    E-Commerce
+                  </div>
                   <h2>Bree Maquiagem</h2>
-                  <p>
+                  <p data-i18n="projects.items.bree.desc">
                     Plataforma para revendedoras de maquiagem, facilitando
                     compra de kits e início autônomo da revenda.
                   </p>
@@ -342,7 +488,8 @@
                   </div>
                   <div class="btn-project">
                     <a href="https://breemaquiagem.com.br/" target="_blank">
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -372,9 +519,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">Landing Page</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.landing"
+                  >
+                    Landing Page
+                  </div>
                   <h2>Naturalle</h2>
-                  <p>
+                  <p data-i18n="projects.items.naturalle.desc">
                     Site que direciona o cliente ao WhatsApp com atendimento
                     rápido e personalizado por categoria de produto.
                   </p>
@@ -388,7 +540,8 @@
                   </div>
                   <div class="btn-project">
                     <a href="https://naturalleexpress.com.br" target="_blank">
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -418,9 +571,11 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">SaaS</div>
+                  <div class="proj-type-badge" data-i18n="projects.badges.saas">
+                    SaaS
+                  </div>
                   <h2>TrimUP</h2>
-                  <p>
+                  <p data-i18n="projects.items.trimup.desc">
                     Aplicação web para barbearia com agendamento de serviços de
                     qualquer lugar, fácil e confortável.
                   </p>
@@ -434,14 +589,16 @@
                   </div>
                   <div class="btn-project btn-dual">
                     <a href="https://trim-up-lilac.vercel.app/" target="_blank">
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                     <a
                       href="https://www.behance.net/gallery/231174435/TrimUp-De-um-UP-no-seu-corte"
                       target="_blank"
                       class="btn-behance"
                     >
-                      <i class="fab fa-behance"></i> Ver design
+                      <i class="fab fa-behance"></i>
+                      <span data-i18n="projects.cta.design">Ver design</span>
                     </a>
                   </div>
                 </div>
@@ -471,9 +628,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">SaaS • IA</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.saasAi"
+                  >
+                    SaaS • IA
+                  </div>
                   <h2>Turios</h2>
-                  <p>
+                  <p data-i18n="projects.items.turios.desc">
                     Micro-SaaS para automatizar e profissionalizar o atendimento
                     via WhatsApp com inteligência artificial.
                   </p>
@@ -488,14 +650,16 @@
                   </div>
                   <div class="btn-project btn-dual">
                     <a href="https://turios-ai.vercel.app/" target="_blank">
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                     <a
                       href="https://www.behance.net/gallery/231906761/TuriosIA"
                       target="_blank"
                       class="btn-behance"
                     >
-                      <i class="fab fa-behance"></i> Ver design
+                      <i class="fab fa-behance"></i>
+                      <span data-i18n="projects.cta.design">Ver design</span>
                     </a>
                   </div>
                 </div>
@@ -525,9 +689,16 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">SaaS • CRM</div>
-                  <h2>Portal de Gestão Jurídica</h2>
-                  <p>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.saasCrm"
+                  >
+                    SaaS • CRM
+                  </div>
+                  <h2 data-i18n="projects.items.juridico.title">
+                    Portal de Gestão Jurídica
+                  </h2>
+                  <p data-i18n="projects.items.juridico.desc">
                     Plataforma completa com controle de processos via Kanban,
                     integração e gestão de documentos, automação de tarefas por
                     e-mail e portal exclusivo para o cliente acompanhar os
@@ -543,7 +714,8 @@
                   </div>
                   <div class="btn-project">
                     <a href="#" target="_blank">
-                      Acesse o sistema <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.system">Acesse o sistema</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -573,9 +745,16 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">Landing Page</div>
-                  <h2>Revisão de Plano de Saúde</h2>
-                  <p>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.landing"
+                  >
+                    Landing Page
+                  </div>
+                  <h2 data-i18n="projects.items.planoSaude.title">
+                    Revisão de Plano de Saúde
+                  </h2>
+                  <p data-i18n="projects.items.planoSaude.desc">
                     Página estratégica de alta conversão desenvolvida para
                     captar clientes prejudicados por reajustes abusivos em
                     planos de saúde.
@@ -592,7 +771,8 @@
                       href="https://lp.andradevitor.com.br/plano-de-saude/"
                       target="_blank"
                     >
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -622,9 +802,16 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">Landing Page</div>
-                  <h2>Indenização Aérea Express</h2>
-                  <p>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.landing"
+                  >
+                    Landing Page
+                  </div>
+                  <h2 data-i18n="projects.items.voo.title">
+                    Indenização Aérea Express
+                  </h2>
+                  <p data-i18n="projects.items.voo.desc">
                     Landing page ágil e direta focada na dor do usuário.
                     Facilita o contato imediato de passageiros que sofreram com
                     atrasos ou cancelamentos de voos.
@@ -641,7 +828,8 @@
                       href="https://lp.andradevitor.com.br/voo/"
                       target="_blank"
                     >
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -671,9 +859,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">Institucional</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.institucional"
+                  >
+                    Institucional
+                  </div>
                   <h2>Andrade Advocacia</h2>
-                  <p>
+                  <p data-i18n="projects.items.andrade.desc">
                     Site institucional completo com design que transmite
                     autoridade e segurança. Apresenta o corpo jurídico e todas
                     as áreas de atuação do escritório.
@@ -688,7 +881,8 @@
                   </div>
                   <div class="btn-project">
                     <a href="https://andradevitor.com.br/" target="_blank">
-                      Acesse o site <i class="fa-solid fa-arrow-right"></i>
+                      <span data-i18n="projects.cta.site">Acesse o site</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -718,9 +912,14 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">App • PWA</div>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.appPwa"
+                  >
+                    App • PWA
+                  </div>
                   <h2>MeetZap</h2>
-                  <p>
+                  <p data-i18n="projects.items.meetzap.desc">
                     PWA multiplataforma (Web, Play Store e App Store) para
                     encontros por vídeo. Conta com radar de festas locais e
                     matchmaking em tempo real para aproximar pessoas.
@@ -752,7 +951,8 @@
                       target="_blank"
                       class="btn-behance"
                     >
-                      <i class="fab fa-behance"></i> Ver design
+                      <i class="fab fa-behance"></i>
+                      <span data-i18n="projects.cta.design">Ver design</span>
                     </a>
                   </div>
                 </div>
@@ -781,9 +981,16 @@
               </div>
               <div class="content-card">
                 <div class="text-project">
-                  <div class="proj-type-badge">App • Multiplayer</div>
-                  <h2>Descubra o Impostor</h2>
-                  <p>
+                  <div
+                    class="proj-type-badge"
+                    data-i18n="projects.badges.appMultiplayer"
+                  >
+                    App • Multiplayer
+                  </div>
+                  <h2 data-i18n="projects.items.impostor.title">
+                    Descubra o Impostor
+                  </h2>
+                  <p data-i18n="projects.items.impostor.desc">
                     Jogo multiplayer online de dedução: cada jogador recebe uma
                     pergunta, mas o impostor recebe uma diferente e precisa se
                     disfarçar. De 3 a 8 jogadores, sala com código único e
@@ -816,7 +1023,8 @@
                       target="_blank"
                       class="btn-behance"
                     >
-                      <i class="fab fa-behance"></i> Ver design
+                      <i class="fab fa-behance"></i>
+                      <span data-i18n="projects.cta.design">Ver design</span>
                     </a>
                   </div>
                 </div>
@@ -827,7 +1035,7 @@
 
         <div class="proj-empty" id="proj-empty" style="display: none">
           <i class="fa-solid fa-folder-open"></i>
-          <p>Nenhum projeto nessa categoria ainda.</p>
+          <p data-i18n="projects.empty">Nenhum projeto nessa categoria ainda.</p>
         </div>
       </div>
     </section>
@@ -850,7 +1058,8 @@
 
     <footer class="footer">
       <p>
-        Todos os direitos reservados<br />Desenvolvido
+        <span data-i18n="footer.rights">Todos os direitos reservados</span><br />
+        <span data-i18n="footer.developed">Desenvolvido</span>
         <span class="destaque">Vitor Norton│Dev.</span>
       </p>
     </footer>

@@ -21,6 +21,26 @@
 
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/responsividade.css" />
+
+    <!-- I18N (carregar depois do CSS e antes do body) -->
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://vitornorton.com.br/index.html?lang=pt"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://vitornorton.com.br/index.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://vitornorton.com.br/index.html"
+    />
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/i18n.js"></script>
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -63,7 +83,7 @@
     </style>
   </head>
 
-  <body>
+  <body data-i18n-page="home">
     <div id="loading-screen">
       <div id="loading-percentage">0%</div>
     </div>
@@ -77,18 +97,63 @@
             >Vitor Norton <span class="destaque">│Dev.</span></a
           >
         </div>
-        <div class="menu-icon">
-          <i class="fa-solid fa-bars"></i>
+        <div class="header-actions">
+          <div class="lang-dropdown">
+            <button
+              type="button"
+              class="lang-current"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Idioma / Language"
+              aria-label="Idioma / Language"
+            >
+              <span class="lang-flag"></span>
+              <i class="fa-solid fa-chevron-down lang-caret"></i>
+            </button>
+            <div class="lang-menu">
+              <button
+                type="button"
+                class="lang-option"
+                data-lang="pt"
+                title="Português"
+                aria-label="Português"
+                data-i18n-attr="title:lang.pt;aria-label:lang.pt"
+              >
+                <span class="lang-flag" data-flag="pt"></span>
+              </button>
+              <button
+                type="button"
+                class="lang-option"
+                data-lang="en"
+                title="English"
+                aria-label="English"
+                data-i18n-attr="title:lang.en;aria-label:lang.en"
+              >
+                <span class="lang-flag" data-flag="en"></span>
+              </button>
+            </div>
+          </div>
+          <div class="menu-icon">
+            <i class="fa-solid fa-bars"></i>
+          </div>
         </div>
         <div id="menu" class="menu-navegacao">
           <i class="fa-solid fa-times close-icon"></i>
           <ul class="lista-navegacao">
-            <li><a href="index.html">INÍCIO</a></li>
-            <li><a href="about.html">SOBRE</a></li>
-            <li><a href="services.html">SERVIÇOS</a></li>
-            <li><a href="projects.html">PROJETOS</a></li>
-            <li><a href="certificates.html">CERTIFICADOS</a></li>
-            <li><a href="contact.html">CONTATO</a></li>
+            <li><a href="index.html" data-i18n="nav.home">INÍCIO</a></li>
+            <li><a href="about.html" data-i18n="nav.about">SOBRE</a></li>
+            <li>
+              <a href="services.html" data-i18n="nav.services">SERVIÇOS</a>
+            </li>
+            <li>
+              <a href="projects.html" data-i18n="nav.projects">PROJETOS</a>
+            </li>
+            <li>
+              <a href="certificates.html" data-i18n="nav.certificates"
+                >CERTIFICADOS</a
+              >
+            </li>
+            <li><a href="contact.html" data-i18n="nav.contact">CONTATO</a></li>
           </ul>
         </div>
       </div>
@@ -100,7 +165,8 @@
         <div class="text-home">
           <h1>Vitor Norton</h1>
           <span
-            >Desenvolvedor <span class="destaque texto-animado"></span
+            ><span data-i18n="home.role">Desenvolvedor</span>
+            <span class="destaque texto-animado"></span
           ></span>
         </div>
         <div class="redes-sociais">

@@ -1215,3 +1215,177 @@ body {
   font-weight: bold;
   cursor: pointer;
 }
+
+/* ============================================================
+   I18N — SELETOR DE IDIOMA (dropdown)
+   ============================================================ */
+
+/* O HTML é escrito em PT. Enquanto a tradução para outro idioma não foi
+   aplicada, escondemos o conteúdo para não piscar o texto errado.
+   assets/js/i18n.js remove esta classe (com timeout de segurança). */
+html.i18n-pending body {
+  visibility: hidden;
+}
+
+/* Bandeiras em SVG embutido (data URI) em vez de emoji: o Windows não
+   renderiza emoji de bandeira — mostra as letras "BR"/"US" no lugar.
+   Geometria baseada nos SVGs oficiais do flag-icons, sem as estrelas e o
+   texto, que ficam sub-pixel neste tamanho.
+   Para adicionar um idioma: crie --flag-xx aqui e uma regra em .lang-flag. */
+:root {
+  --flag-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23229e45' d='M0 0h640v480H0z'/%3E %3Cpath fill='%23f8e509' d='m321.4 436 301.5-195.7L319.6 44 17.1 240.7z'/%3E %3Ccircle cx='325.2' cy='240' r='127.6' fill='%232b49a3'/%3E %3Cpath fill='%23fff' d='M444.4 285.8a124.6 124.6 0 0 0 5.8-19.8c-67.8-59.5-143.3-90-238.7-83.7a124.5 124.5 0 0 0-8.5 20.9c113-10.8 196 39.2 241.4 82.6'/%3E %3C/svg%3E");
+  --flag-us: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23bd3d44' d='M0 0h640v480H0z'/%3E %3Cpath stroke='%23fff' stroke-width='37' d='M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640'/%3E %3Cpath fill='%23192f5d' d='M0 0h364.8v258.5H0z'/%3E %3Cg fill='%23fff'%3E%3Ccircle cx='61' cy='43' r='13'/%3E%3Ccircle cx='182' cy='43' r='13'/%3E%3Ccircle cx='304' cy='43' r='13'/%3E%3Ccircle cx='122' cy='108' r='13'/%3E%3Ccircle cx='243' cy='108' r='13'/%3E%3Ccircle cx='61' cy='172' r='13'/%3E%3Ccircle cx='182' cy='172' r='13'/%3E%3Ccircle cx='304' cy='172' r='13'/%3E%3Ccircle cx='122' cy='215' r='13'/%3E%3Ccircle cx='243' cy='215' r='13'/%3E%3C/g%3E %3C/svg%3E");
+  --flag-gb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E %3Cpath fill='%23012169' d='M0 0h640v480H0z'/%3E %3Cpath fill='%23FFF' d='m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z'/%3E %3Cpath fill='%23C8102E' d='m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z'/%3E %3Cpath fill='%23FFF' d='M241 0v480h160V0zM0 160v160h640V160z'/%3E %3Cpath fill='%23C8102E' d='M0 193v96h640v-96zM273 0v480h96V0z'/%3E %3C/svg%3E");
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.lang-flag {
+  display: block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 16px;
+  border-radius: 3px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 0 0 1px rgba(250, 250, 250, 0.28);
+}
+
+.lang-flag[data-flag="pt"] {
+  background-image: var(--flag-br);
+}
+
+/* Para usar a bandeira do Reino Unido, troque var(--flag-us) por var(--flag-gb)
+   nesta regra e na de html[lang="en"] mais abaixo. */
+.lang-flag[data-flag="en"] {
+  background-image: var(--flag-us);
+}
+
+/* A bandeira do gatilho acompanha o idioma ativo. i18n.js já mantém
+   <html lang> atualizado, então isso funciona sem JS extra. */
+html[lang^="pt"] .lang-current .lang-flag {
+  background-image: var(--flag-br);
+}
+
+html[lang="en"] .lang-current .lang-flag {
+  background-image: var(--flag-us);
+}
+
+/* ---- Gatilho ---- */
+.lang-dropdown {
+  position: relative;
+  user-select: none;
+}
+
+.lang-current {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.4rem;
+  border: none;
+  outline: none;
+  border-radius: 7px;
+  background-color: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.lang-current:hover {
+  color: var(--white);
+  background-color: rgba(250, 250, 250, 0.08);
+}
+
+.lang-current:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.lang-caret {
+  font-size: 0.65rem;
+  transition: transform 0.25s ease;
+}
+
+.lang-dropdown.open .lang-caret {
+  transform: rotate(180deg);
+}
+
+/* ---- Painel ---- */
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 9999;
+  padding: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background-color: #121212;
+  border: 1px solid rgba(250, 250, 250, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+
+.lang-dropdown.open .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Só bandeiras: o nome do idioma vive em title/aria-label, para o
+   leitor de tela e para o tooltip do mouse. */
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.lang-option .lang-flag {
+  opacity: 0.65;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lang-option:hover {
+  background-color: rgba(250, 250, 250, 0.09);
+}
+
+.lang-option:hover .lang-flag {
+  opacity: 1;
+}
+
+.lang-option:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.lang-option.active {
+  cursor: default;
+}
+
+.lang-option.active .lang-flag {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px var(--blue);
+}

@@ -22,6 +22,25 @@
     <link rel="stylesheet" href="assets/css/responsividade.css" />
     <link rel="stylesheet" href="assets/css/certificates.css" />
 
+    <!-- I18N (carregar depois do CSS e antes do body) -->
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://vitornorton.com.br/certificates.html?lang=pt"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://vitornorton.com.br/certificates.html?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://vitornorton.com.br/certificates.html"
+    />
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/i18n.js"></script>
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -49,7 +68,7 @@
     </script>
   </head>
 
-  <body>
+  <body data-i18n-page="certificates">
     <div class="loader"></div>
 
     <header id="header" class="header">
@@ -59,22 +78,82 @@
             >Vitor Norton <span class="destaque">│Dev.</span></a
           >
         </div>
-        <div class="menu-icon">
-          <i class="fa-solid fa-bars"></i>
+        <div class="header-actions">
+          <div class="lang-dropdown">
+            <button
+              type="button"
+              class="lang-current"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Idioma / Language"
+              aria-label="Idioma / Language"
+            >
+              <span class="lang-flag"></span>
+              <i class="fa-solid fa-chevron-down lang-caret"></i>
+            </button>
+            <div class="lang-menu">
+              <button
+                type="button"
+                class="lang-option"
+                data-lang="pt"
+                title="Português"
+                aria-label="Português"
+                data-i18n-attr="title:lang.pt;aria-label:lang.pt"
+              >
+                <span class="lang-flag" data-flag="pt"></span>
+              </button>
+              <button
+                type="button"
+                class="lang-option"
+                data-lang="en"
+                title="English"
+                aria-label="English"
+                data-i18n-attr="title:lang.en;aria-label:lang.en"
+              >
+                <span class="lang-flag" data-flag="en"></span>
+              </button>
+            </div>
+          </div>
+          <div class="menu-icon">
+            <i class="fa-solid fa-bars"></i>
+          </div>
         </div>
         <div id="menu" class="menu-navegacao">
           <i class="fa-solid fa-times close-icon"></i>
           <ul class="lista-navegacao">
-            <li><a href="index.html" class="fade-left">INÍCIO</a></li>
-            <li><a href="about.html" class="fade-up">SOBRE</a></li>
-            <li><a href="services.html" class="fade-right">SERVIÇOS</a></li>
-            <li><a href="projects.html" class="fade-down">PROJETOS</a></li>
             <li>
-              <a href="certificates.html" class="fade-left active-nav"
+              <a href="index.html" class="fade-left" data-i18n="nav.home"
+                >INÍCIO</a
+              >
+            </li>
+            <li>
+              <a href="about.html" class="fade-up" data-i18n="nav.about"
+                >SOBRE</a
+              >
+            </li>
+            <li>
+              <a href="services.html" class="fade-right" data-i18n="nav.services"
+                >SERVIÇOS</a
+              >
+            </li>
+            <li>
+              <a href="projects.html" class="fade-down" data-i18n="nav.projects"
+                >PROJETOS</a
+              >
+            </li>
+            <li>
+              <a
+                href="certificates.html"
+                class="fade-left active-nav"
+                data-i18n="nav.certificates"
                 >CERTIFICADOS</a
               >
             </li>
-            <li><a href="contact.html" class="fade-left">CONTATO</a></li>
+            <li>
+              <a href="contact.html" class="fade-left" data-i18n="nav.contact"
+                >CONTATO</a
+              >
+            </li>
           </ul>
         </div>
       </div>
@@ -82,21 +161,45 @@
     <section id="certificates" class="certificates">
       <div class="container-certificates">
         <div class="headline" data-aos="fade-up" data-aos-delay="100">
-          <span class="destaque">Aprendizado contínuo</span>
-          <h1>Certificados</h1>
-          <p class="headline-desc">
+          <span class="destaque" data-i18n="certs.eyebrow"
+            >Aprendizado contínuo</span
+          >
+          <h1 data-i18n="certs.title">Certificados</h1>
+          <p class="headline-desc" data-i18n="certs.description">
             Coleção de certificados e credenciais focada em Cloud, React, Node e
             Dados.
           </p>
         </div>
 
         <div class="cert-filters" data-aos="fade-up" data-aos-delay="150">
-          <button class="cert-filter-btn active" data-filter="all">
+          <button
+            class="cert-filter-btn active"
+            data-filter="all"
+            data-i18n="certs.filters.all"
+          >
             Todos
           </button>
-          <button class="cert-filter-btn" data-filter="cloud">Cloud</button>
-          <button class="cert-filter-btn" data-filter="dev">Dev</button>
-          <button class="cert-filter-btn" data-filter="data">Dados</button>
+          <button
+            class="cert-filter-btn"
+            data-filter="cloud"
+            data-i18n="certs.filters.cloud"
+          >
+            Cloud
+          </button>
+          <button
+            class="cert-filter-btn"
+            data-filter="dev"
+            data-i18n="certs.filters.dev"
+          >
+            Dev
+          </button>
+          <button
+            class="cert-filter-btn"
+            data-filter="data"
+            data-i18n="certs.filters.data"
+          >
+            Dados
+          </button>
         </div>
 
         <div class="cards-certificates">
@@ -112,14 +215,14 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">DIO | XP Inc.</span>
-                <span class="cert-date">Ago 2024</span>
+                <span class="cert-date" data-i18n="certs.dates.ago2024">Ago 2024</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">XP Inc. - Full Stack Developer</h3>
+              <h3 class="cert-title" data-i18n="certs.items.xp">XP Inc. - Full Stack Developer</h3>
               <div class="cert-tags">
-                <span class="cert-tag">Full Stack</span>
-                <span class="cert-tag">Dev</span>
+                <span class="cert-tag" data-i18n="certs.tags.fullstack">Full Stack</span>
+                <span class="cert-tag" data-i18n="certs.tags.dev">Dev</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -129,7 +232,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -146,14 +249,14 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">DIO | iFood</span>
-                <span class="cert-date">Jul 2024</span>
+                <span class="cert-date" data-i18n="certs.dates.jul2024">Jul 2024</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">Potência Tech Angular Developer</h3>
+              <h3 class="cert-title" data-i18n="certs.items.angular">Potência Tech Angular Developer</h3>
               <div class="cert-tags">
-                <span class="cert-tag">Angular</span>
-                <span class="cert-tag">Front-End</span>
+                <span class="cert-tag" data-i18n="certs.tags.angular">Angular</span>
+                <span class="cert-tag" data-i18n="certs.tags.frontend">Front-End</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -163,7 +266,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -180,14 +283,14 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">DIO | iFood</span>
-                <span class="cert-date">Set 2024</span>
+                <span class="cert-date" data-i18n="certs.dates.set2024">Set 2024</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">Potência Tech | Ciência de Dados</h3>
+              <h3 class="cert-title" data-i18n="certs.items.dataScience">Potência Tech | Ciência de Dados</h3>
               <div class="cert-tags">
-                <span class="cert-tag">Python</span>
-                <span class="cert-tag">Dados</span>
+                <span class="cert-tag" data-i18n="certs.tags.python">Python</span>
+                <span class="cert-tag" data-i18n="certs.tags.data">Dados</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -197,7 +300,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -214,14 +317,14 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">DIO | Santander</span>
-                <span class="cert-date">Jun 2025</span>
+                <span class="cert-date" data-i18n="certs.dates.jun2025">Jun 2025</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">Santander 2025 - Front-End</h3>
+              <h3 class="cert-title" data-i18n="certs.items.santander">Santander 2025 - Front-End</h3>
               <div class="cert-tags">
-                <span class="cert-tag">Front-End</span>
-                <span class="cert-tag">Web</span>
+                <span class="cert-tag" data-i18n="certs.tags.frontend">Front-End</span>
+                <span class="cert-tag" data-i18n="certs.tags.web">Web</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -231,7 +334,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -248,16 +351,16 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">DIO | Microsoft</span>
-                <span class="cert-date">Jan 2025</span>
+                <span class="cert-date" data-i18n="certs.dates.jan2025">Jan 2025</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">
+              <h3 class="cert-title" data-i18n="certs.items.az204">
                 Bootcamp Microsoft Certification Challenge #2 AZ-204
               </h3>
               <div class="cert-tags">
-                <span class="cert-tag">Azure</span>
-                <span class="cert-tag">Cloud</span>
+                <span class="cert-tag" data-i18n="certs.tags.azure">Azure</span>
+                <span class="cert-tag" data-i18n="certs.tags.cloud">Cloud</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -267,7 +370,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -284,16 +387,16 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">DIO</span>
-                <span class="cert-date">Ago 2024</span>
+                <span class="cert-date" data-i18n="certs.dates.ago2024">Ago 2024</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">
+              <h3 class="cert-title" data-i18n="certs.items.aiFundamentals">
                 Formação Fundamentos de Inteligência Artificial
               </h3>
               <div class="cert-tags">
-                <span class="cert-tag">IA</span>
-                <span class="cert-tag">Fundamentos</span>
+                <span class="cert-tag" data-i18n="certs.tags.ai">IA</span>
+                <span class="cert-tag" data-i18n="certs.tags.fundamentals">Fundamentos</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -303,7 +406,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -320,14 +423,14 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">DIO</span>
-                <span class="cert-date">Jun 2025</span>
+                <span class="cert-date" data-i18n="certs.dates.jun2025">Jun 2025</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">Formação Python Backend Developer</h3>
+              <h3 class="cert-title" data-i18n="certs.items.pythonBackend">Formação Python Backend Developer</h3>
               <div class="cert-tags">
-                <span class="cert-tag">Python</span>
-                <span class="cert-tag">Back-End</span>
+                <span class="cert-tag" data-i18n="certs.tags.python">Python</span>
+                <span class="cert-tag" data-i18n="certs.tags.backend">Back-End</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -337,7 +440,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -354,14 +457,14 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">DIO</span>
-                <span class="cert-date">Jun 2025</span>
+                <span class="cert-date" data-i18n="certs.dates.jun2025">Jun 2025</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">Formação UI/UX Designer</h3>
+              <h3 class="cert-title" data-i18n="certs.items.uiux">Formação UI/UX Designer</h3>
               <div class="cert-tags">
-                <span class="cert-tag">UI/UX</span>
-                <span class="cert-tag">Design</span>
+                <span class="cert-tag" data-i18n="certs.tags.uiux">UI/UX</span>
+                <span class="cert-tag" data-i18n="certs.tags.design">Design</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -371,7 +474,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -388,14 +491,14 @@
               </div>
               <div class="cert-meta">
                 <span class="cert-issuer">Comunidade DS</span>
-                <span class="cert-date">Jun 2024</span>
+                <span class="cert-date" data-i18n="certs.dates.jun2024">Jun 2024</span>
               </div>
             </div>
             <div class="cert-body">
-              <h3 class="cert-title">Python para Cientista de Dados</h3>
+              <h3 class="cert-title" data-i18n="certs.items.pythonData">Python para Cientista de Dados</h3>
               <div class="cert-tags">
-                <span class="cert-tag">Python</span>
-                <span class="cert-tag">Dados</span>
+                <span class="cert-tag" data-i18n="certs.tags.python">Python</span>
+                <span class="cert-tag" data-i18n="certs.tags.data">Dados</span>
               </div>
             </div>
             <div class="cert-footer">
@@ -405,7 +508,7 @@
                 class="cert-btn"
               >
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                Ver credencial
+                <span data-i18n="certs.view">Ver credencial</span>
               </a>
             </div>
           </div>
@@ -413,29 +516,30 @@
         <div class="cert-stats" data-aos="fade-up">
           <div class="stat-item">
             <span class="stat-number" id="total-count">9</span>
-            <span class="stat-label">Total</span>
+            <span class="stat-label" data-i18n="certs.stats.total">Total</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
             <span class="stat-number">1</span>
-            <span class="stat-label">Cloud</span>
+            <span class="stat-label" data-i18n="certs.stats.cloud">Cloud</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
             <span class="stat-number">5</span>
-            <span class="stat-label">Dev</span>
+            <span class="stat-label" data-i18n="certs.stats.dev">Dev</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
             <span class="stat-number">3</span>
-            <span class="stat-label">Dados</span>
+            <span class="stat-label" data-i18n="certs.stats.data">Dados</span>
           </div>
         </div>
       </div>
     </section>
     <footer class="footer">
       <p>
-        Todos os direitos reservados<br />Desenvolvido
+        <span data-i18n="footer.rights">Todos os direitos reservados</span><br />
+        <span data-i18n="footer.developed">Desenvolvido</span>
         <span class="destaque">Vitor Norton│Dev.</span>
       </p>
     </footer>

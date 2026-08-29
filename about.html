@@ -17,6 +17,13 @@
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/responsividade.css" />
 
+  <!-- I18N (carregar depois do CSS e antes do body) -->
+  <link rel="alternate" hreflang="pt-BR" href="https://vitornorton.com.br/about.html?lang=pt" />
+  <link rel="alternate" hreflang="en" href="https://vitornorton.com.br/about.html?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://vitornorton.com.br/about.html" />
+  <script src="assets/js/translations.js"></script>
+  <script src="assets/js/i18n.js"></script>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
@@ -41,7 +48,7 @@
   </script>
 </head>
 
-<body>
+<body data-i18n-page="about">
   <div class="loader"></div>
 
   <!--Start HEADER-->
@@ -50,18 +57,55 @@
       <div class="logo">
         <a href="index.html">Vitor Norton <span class="destaque">│Dev.</span></a>
       </div>
-      <div class="menu-icon">
-        <i class="fa-solid fa-bars"></i>
+      <div class="header-actions">
+        <div class="lang-dropdown">
+          <button
+            type="button"
+            class="lang-current"
+            aria-haspopup="true"
+            aria-expanded="false"
+            title="Idioma / Language"
+            aria-label="Idioma / Language"
+          >
+            <span class="lang-flag"></span>
+            <i class="fa-solid fa-chevron-down lang-caret"></i>
+          </button>
+          <div class="lang-menu">
+            <button
+              type="button"
+              class="lang-option"
+              data-lang="pt"
+              title="Português"
+              aria-label="Português"
+              data-i18n-attr="title:lang.pt;aria-label:lang.pt"
+            >
+              <span class="lang-flag" data-flag="pt"></span>
+            </button>
+            <button
+              type="button"
+              class="lang-option"
+              data-lang="en"
+              title="English"
+              aria-label="English"
+              data-i18n-attr="title:lang.en;aria-label:lang.en"
+            >
+              <span class="lang-flag" data-flag="en"></span>
+            </button>
+          </div>
+        </div>
+        <div class="menu-icon">
+          <i class="fa-solid fa-bars"></i>
+        </div>
       </div>
       <div id="menu" class="menu-navegacao">
         <i class="fa-solid fa-times close-icon"></i>
         <ul class="lista-navegacao">
-          <li><a href="index.html">INÍCIO</a></li>
-          <li><a href="about.html">SOBRE</a></li>
-          <li><a href="services.html">SERVIÇOS</a></li>
-          <li><a href="projects.html">PROJETOS</a></li>
-          <li><a href="certificates.html">CERTIFICADOS</a></li>
-          <li><a href="contact.html">CONTATO</a></li>
+          <li><a href="index.html" data-i18n="nav.home">INÍCIO</a></li>
+          <li><a href="about.html" data-i18n="nav.about">SOBRE</a></li>
+          <li><a href="services.html" data-i18n="nav.services">SERVIÇOS</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">PROJETOS</a></li>
+          <li><a href="certificates.html" data-i18n="nav.certificates">CERTIFICADOS</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">CONTATO</a></li>
         </ul>
       </div>
     </div>
@@ -72,25 +116,25 @@
   <section id="about" class="about">
     <div class="container-about">
       <div class="headline" data-aos="fade-up">
-        <span class="destaque">Conheça um pouco</span>
-        <h1>SOBRE MIM</h1>
+        <span class="destaque" data-i18n="about.eyebrow">Conheça um pouco</span>
+        <h1 data-i18n="about.title">SOBRE MIM</h1>
       </div>
       <div class="content-about">
         <div class="content-about-left" data-aos="fade-right">
-          <h1>Olá, me chamo Vitor Norton</h1>
-          <p>
+          <h1 data-i18n="about.greeting">Olá, me chamo Vitor Norton</h1>
+          <p data-i18n="about.p1">
             Sou Desenvolvedor Full Stack em formação, estudante de Ciência da Computação,
             com experiência prática na criação de aplicações web, mobile e soluções
             digitais orientadas a resultado. Minha trajetória une desenvolvimento de
             software, marketing digital, dados, automação e visão de produto.
           </p>
-          <p>
+          <p data-i18n="about.p2">
             Tenho desenvolvido projetos com React, JavaScript, TypeScript, Node.js,
             Python, PHP, MySQL, Supabase, Tailwind CSS e Figma, incluindo aplicações com
             autenticação, consumo de APIs, back-end separado, interface responsiva e
             publicação real, como apps disponíveis na Play Store.
           </p>
-          <p>
+          <p data-i18n="about.p3">
             Meu objetivo é construir soluções escaláveis, intuitivas e úteis, combinando
             código, experiência do usuário e análise de dados para resolver problemas
             reais. Atualmente, sigo evoluindo como Desenvolvedor Full Stack, com foco em
@@ -98,9 +142,10 @@
           </p>
           <div class="cta-about">
             <div class="btn-about" data-aos="fade-up">
-              <a href="https://www.agenciaenigma.com.br" target="_blank"><button class="btn">Minha Agencia</button></a>
-              <a href="assets/Docs/Vitor-Norton-CV.pdf" download="Vitor-Norton-CV.pdf"><button class="btn">Download
-                  CV</button></a>
+              <a href="https://www.agenciaenigma.com.br" target="_blank"><button class="btn"
+                  data-i18n="about.btnAgency">Minha Agência</button></a>
+              <a href="assets/Docs/Vitor-Norton-CV.pdf" download="Vitor-Norton-CV.pdf"><button class="btn"
+                  data-i18n="about.btnCv">Download CV</button></a>
             </div>
 
             <div class="about-social" data-aos="fade-up">
@@ -129,9 +174,9 @@
   <section id="skills" class="skills">
     <div class="container-skills">
       <div class="skills-headline">
-        <span class="destaque">Conheça um pouco minhas</span>
-        <h1>Habilidades</h1>
-        <p>
+        <span class="destaque" data-i18n="skills.eyebrow">Conheça um pouco minhas</span>
+        <h1 data-i18n="skills.title">Habilidades</h1>
+        <p data-i18n="skills.description">
           Tenho experiência prática com desenvolvimento web e full stack, utilizando
           tecnologias como HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js,
           Express, PHP, Python, Java, MySQL, Supabase, Tailwind CSS, Bootstrap, Git,
@@ -140,21 +185,41 @@
           funcionais, responsivas, bem estruturadas e orientadas à experiência do usuário.
         </p>
         <div class="list-about">
-          <span class="destaque">Soft skills</span>
+          <span class="destaque" data-i18n="skills.softTitle">Soft skills</span>
           <div class="container-list" data-aos="fade-up">
             <ul>
-              <li><i class="fa-solid fa-angles-right"></i> Comunicação</li>
-              <li><i class="fa-solid fa-angles-right"></i> Colaboração</li>
-              <li><i class="fa-solid fa-angles-right"></i> Resolução de problemas</li>
-              <li><i class="fa-solid fa-angles-right"></i> Adaptabilidade</li>
-              <li><i class="fa-solid fa-angles-right"></i> Organização</li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.communication">Comunicação</span>
+              </li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.collaboration">Colaboração</span>
+              </li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.problemSolving">Resolução de problemas</span>
+              </li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.adaptability">Adaptabilidade</span>
+              </li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.organization">Organização</span>
+              </li>
             </ul>
             <ul>
-              <li><i class="fa-solid fa-angles-right"></i> Pensamento crítico</li>
-              <li><i class="fa-solid fa-angles-right"></i> Criatividade</li>
-              <li><i class="fa-solid fa-angles-right"></i> Autodidatismo</li>
-              <li><i class="fa-solid fa-angles-right"></i> Visão de produto</li>
-              <li><i class="fa-solid fa-angles-right"></i> Aprendizado contínuo</li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.criticalThinking">Pensamento crítico</span>
+              </li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.creativity">Criatividade</span>
+              </li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.selfLearning">Autodidatismo</span>
+              </li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.productVision">Visão de produto</span>
+              </li>
+              <li><i class="fa-solid fa-angles-right"></i>
+                <span data-i18n="skills.soft.continuousLearning">Aprendizado contínuo</span>
+              </li>
             </ul>
           </div>
         </div>
@@ -237,7 +302,8 @@
   <!--Footer-->
   <footer class="footer">
     <p>
-      Todos os direitos reservados<br />Desenvolvido
+      <span data-i18n="footer.rights">Todos os direitos reservados</span><br />
+      <span data-i18n="footer.developed">Desenvolvido</span>
       <span class="destaque">Vitor Norton│Dev.</span>
     </p>
   </footer>
