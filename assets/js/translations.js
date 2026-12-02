@@ -44,7 +44,7 @@ window.I18N = {
       about: {
         title: "Vitor Norton │ Desenvolvedor Fullstack",
         description:
-          "Portfólio de Vitor Norton, Desenvolvedor Full Stack em formação. Projetos em React, JavaScript, TypeScript, Node.js, Python, PHP, MySQL, Supabase, UI/UX, análise de dados e aplicações publicadas na Play Store.",
+          "Portfólio de Vitor Norton, Desenvolvedor Full Stack. Experiência em Java, Spring Boot, React, TypeScript, Node.js, Python, desenvolvimento seguro (AppSec), análise de dados e apps publicados na Play Store e na App Store.",
       },
       services: {
         title: "Vitor Norton │ Serviços",
@@ -59,7 +59,7 @@ window.I18N = {
       certificates: {
         title: "Vitor Norton │ Certificados",
         description:
-          "Certificados e credenciais de Vitor Norton - Desenvolvedor Fullstack. Veja minha linha de formação focada em Cloud, React, Node e muito mais.",
+          "Certificados e credenciais de Vitor Norton - Desenvolvedor Fullstack. Veja minha linha de formação focada em Back-End Java, Segurança, React e muito mais.",
       },
       contact: {
         title: "Vitor Norton │ Contato",
@@ -77,18 +77,56 @@ window.I18N = {
       eyebrow: "Conheça um pouco",
       title: "SOBRE MIM",
       greeting: "Olá, me chamo Vitor Norton",
-      p1: "Sou Desenvolvedor Full Stack em formação, estudante de Ciência da Computação, com experiência prática na criação de aplicações web, mobile e soluções digitais orientadas a resultado. Minha trajetória une desenvolvimento de software, marketing digital, dados, automação e visão de produto.",
-      p2: "Tenho desenvolvido projetos com React, JavaScript, TypeScript, Node.js, Python, PHP, MySQL, Supabase, Tailwind CSS e Figma, incluindo aplicações com autenticação, consumo de APIs, back-end separado, interface responsiva e publicação real, como apps disponíveis na Play Store.",
-      p3: "Meu objetivo é construir soluções escaláveis, intuitivas e úteis, combinando código, experiência do usuário e análise de dados para resolver problemas reais. Atualmente, sigo evoluindo como Desenvolvedor Full Stack, com foco em aplicações modernas, produto digital e tecnologia aplicada de forma estratégica.",
+      p1: "Sou Desenvolvedor Full Stack e estudante de Ciência da Computação, atualmente estagiário de Ciência de Dados na Globo. Antes, atuei por quase três anos como Full Stack Developer & Data Analyst na BREE, em um ambiente de e-commerce. Minha trajetória une desenvolvimento de software, dados, automação, marketing digital e visão de produto.",
+      p2: "No back-end, trabalho com Java e Spring Boot, criando APIs REST, microsserviços e pipelines de CI/CD. No front-end e mobile, uso React, TypeScript, JavaScript e Node.js, além de Python, PHP, MySQL, PostgreSQL, Supabase, Docker e Figma. Tenho aplicações com autenticação, back-end separado, interface responsiva e publicação real, incluindo apps disponíveis na Play Store e na App Store.",
+      p3: "Também me especializei em desenvolvimento seguro de aplicações (AppSec): OWASP Top 10, modelagem de ameaças, SAST/DAST, Spring Security e testes de invasão em aplicações web. Meu objetivo é construir soluções escaláveis, seguras e intuitivas, combinando código, experiência do usuário e análise de dados para resolver problemas reais.",
       btnAgency: "Minha Agência",
       btnCv: "Download CV",
+    },
+
+    experience: {
+      eyebrow: "Minha trajetória",
+      title: "Experiência",
+      description:
+        "Da gestão de operações e dados ao desenvolvimento full stack: cada etapa somou visão de processo, de negócio e de produto ao meu trabalho como desenvolvedor.",
+      education: "Formação",
+      items: {
+        globo: {
+          period: "ago 2026 — atual",
+          role: "Estagiário de Ciência de Dados",
+          desc: "Atuação com times multidisciplinares, aplicando dados, tecnologia e análise para apoiar processos, gerar insights e contribuir com soluções digitais.",
+          tags: ["Ciência de Dados", "Análise", "Insights"],
+        },
+        bree: {
+          period: "set 2023 — jul 2026",
+          role: "Full Stack Developer & Data Analyst",
+          desc: "Desenvolvimento e suporte de sistemas em e-commerce, administração de bancos de dados, relatórios de performance de campanhas e vendas, automação de processos internos e apoio à segurança da informação.",
+          tags: ["Full Stack", "E-commerce", "Banco de dados", "Automação"],
+        },
+        saudar: {
+          period: "ago 2022 — ago 2023",
+          role: "Coordenador de Operações e Sistemas",
+          desc: "Gestão operacional e de sistemas em uma clínica de saúde: relatórios e indicadores, faturamento, controle de documentação e otimização de fluxos internos.",
+          tags: ["Operações", "Indicadores", "Saúde"],
+        },
+        cartao: {
+          period: "ago 2019 — jul 2022",
+          role: "Analista de Operações e Processos",
+          desc: "Organização de processos e controle de dados, com planilhas e relatórios gerenciais, acompanhamento de métricas comerciais e apoio às equipes de atendimento e vendas.",
+          tags: ["Processos", "Relatórios", "Métricas"],
+        },
+      },
+      edu: {
+        period: "em andamento · conclusão em 2028",
+        role: "Bacharelado em Ciência da Computação",
+      },
     },
 
     skills: {
       eyebrow: "Conheça um pouco minhas",
       title: "Habilidades",
       description:
-        "Tenho experiência prática com desenvolvimento web e full stack, utilizando tecnologias como HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js, Express, PHP, Python, Java, MySQL, Supabase, Tailwind CSS, Bootstrap, Git, GitHub e Figma. Também venho aprofundando meus conhecimentos em Data Science, Power BI, IA, UX/UI e boas práticas de arquitetura, buscando criar aplicações funcionais, responsivas, bem estruturadas e orientadas à experiência do usuário.",
+        "Tenho experiência prática com desenvolvimento web, mobile e full stack, utilizando tecnologias como Java, Spring Boot, Spring Security, HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js, Express, PHP, Python, MySQL, PostgreSQL, Supabase, Docker, Tailwind CSS, Bootstrap, Git, GitHub e Figma. Trabalho com APIs REST, microsserviços, CI/CD e práticas de desenvolvimento seguro (OWASP, SAST, DAST e threat modeling), além de Data Science, Power BI, IA e UX/UI, buscando criar aplicações funcionais, seguras, bem estruturadas e orientadas à experiência do usuário.",
       softTitle: "Soft skills",
       soft: {
         communication: "Comunicação",
@@ -100,6 +138,8 @@ window.I18N = {
         creativity: "Criatividade",
         selfLearning: "Autodidatismo",
         productVision: "Visão de produto",
+        attention: "Atenção a detalhes",
+        squad: "Trabalho em squad",
         continuousLearning: "Aprendizado contínuo",
       },
     },
@@ -199,6 +239,7 @@ window.I18N = {
         saasCrm: "SaaS • CRM",
         appPwa: "App • PWA",
         appMultiplayer: "App • Multiplayer",
+        appDevotional: "App • Devocional",
       },
       items: {
         bandeirantes: {
@@ -247,6 +288,9 @@ window.I18N = {
           title: "Descubra o Impostor",
           desc: "Jogo multiplayer online de dedução: cada jogador recebe uma pergunta, mas o impostor recebe uma diferente e precisa se disfarçar. De 3 a 8 jogadores, sala com código único e votação secreta em tempo real.",
         },
+        alianca: {
+          desc: "App para casais cristãos cultivarem o casamento com oração: Palavra do dia, uma atitude combinada a cada semana, planos devocionais para percorrer juntos e a Bíblia completa com narração. Gratuito e sem anúncios.",
+        },
       },
     },
 
@@ -254,17 +298,17 @@ window.I18N = {
       eyebrow: "Aprendizado contínuo",
       title: "Certificados",
       description:
-        "Coleção de certificados e credenciais focada em Cloud, React, Node e Dados.",
+        "Coleção de certificados e credenciais focada em Back-End Java, Segurança, React e Dados.",
       filters: {
         all: "Todos",
-        cloud: "Cloud",
+        security: "Segurança",
         dev: "Dev",
         data: "Dados",
       },
       view: "Ver credencial",
       stats: {
         total: "Total",
-        cloud: "Cloud",
+        security: "Segurança",
         dev: "Dev",
         data: "Dados",
       },
@@ -275,6 +319,7 @@ window.I18N = {
         set2024: "Set 2024",
         jan2025: "Jan 2025",
         jun2025: "Jun 2025",
+        nov2026: "Nov 2026",
       },
       tags: {
         fullstack: "Full Stack",
@@ -291,17 +336,25 @@ window.I18N = {
         uiux: "UI/UX",
         design: "Design",
         web: "Web",
+        java: "Java",
+        security: "Segurança",
+        appsec: "AppSec",
+        pentest: "Pentest",
+        spring: "Spring Boot",
+        api: "API REST",
       },
       items: {
+        javaBackend: "Carreira Desenvolvimento Back-End Java",
+        appsec: "AppSec: Desenvolvimento Seguro de Aplicações",
+        springSecurity: "Java com Spring Security",
+        springBoot: "Java e Spring Boot",
+        cyber: "Trilha Cibersegurança",
         xp: "XP Inc. - Full Stack Developer",
         angular: "Potência Tech Angular Developer",
         dataScience: "Potência Tech | Ciência de Dados",
-        santander: "Santander 2025 - Front-End",
-        az204: "Bootcamp Microsoft Certification Challenge #2 AZ-204",
         aiFundamentals: "Formação Fundamentos de Inteligência Artificial",
         pythonBackend: "Formação Python Backend Developer",
         uiux: "Formação UI/UX Designer",
-        pythonData: "Python para Cientista de Dados",
       },
     },
 
@@ -363,7 +416,7 @@ window.I18N = {
       about: {
         title: "Vitor Norton │ Fullstack Developer",
         description:
-          "Portfolio of Vitor Norton, Full Stack Developer in training. Projects built with React, JavaScript, TypeScript, Node.js, Python, PHP, MySQL, Supabase, UI/UX, data analysis and apps published on the Play Store.",
+          "Portfolio of Vitor Norton, Full Stack Developer. Experience with Java, Spring Boot, React, TypeScript, Node.js, Python, secure development (AppSec), data analysis and apps published on the Play Store and the App Store.",
       },
       services: {
         title: "Vitor Norton │ Services",
@@ -378,7 +431,7 @@ window.I18N = {
       certificates: {
         title: "Vitor Norton │ Certificates",
         description:
-          "Certificates and credentials of Vitor Norton - Fullstack Developer. See my learning track focused on Cloud, React, Node and more.",
+          "Certificates and credentials of Vitor Norton - Fullstack Developer. See my learning track focused on Java Back-End, Security, React and more.",
       },
       contact: {
         title: "Vitor Norton │ Contact",
@@ -396,18 +449,56 @@ window.I18N = {
       eyebrow: "Get to know me",
       title: "ABOUT ME",
       greeting: "Hi, my name is Vitor Norton",
-      p1: "I'm a Full Stack Developer in training and a Computer Science student, with hands-on experience building web and mobile applications and results-driven digital solutions. My background combines software development, digital marketing, data, automation and product thinking.",
-      p2: "I've built projects with React, JavaScript, TypeScript, Node.js, Python, PHP, MySQL, Supabase, Tailwind CSS and Figma — including applications with authentication, API integrations, a separate back-end, responsive interfaces and real releases, such as apps available on the Play Store.",
-      p3: "My goal is to build scalable, intuitive and genuinely useful solutions, combining code, user experience and data analysis to solve real problems. I keep growing as a Full Stack Developer, focused on modern applications, digital product and technology applied strategically.",
+      p1: "I'm a Full Stack Developer and Computer Science student, currently a Data Science intern at Globo. Before that, I spent nearly three years as a Full Stack Developer & Data Analyst at BREE, in an e-commerce environment. My background combines software development, data, automation, digital marketing and product thinking.",
+      p2: "On the back-end, I work with Java and Spring Boot, building REST APIs, microservices and CI/CD pipelines. On the front-end and mobile side, I use React, TypeScript, JavaScript and Node.js, along with Python, PHP, MySQL, PostgreSQL, Supabase, Docker and Figma. I've shipped applications with authentication, a separate back-end, responsive interfaces and real releases, including apps available on the Play Store and the App Store.",
+      p3: "I've also specialized in secure application development (AppSec): OWASP Top 10, threat modeling, SAST/DAST, Spring Security and penetration testing of web applications. My goal is to build scalable, secure and intuitive solutions, combining code, user experience and data analysis to solve real problems.",
       btnAgency: "My Agency",
       btnCv: "Download CV",
+    },
+
+    experience: {
+      eyebrow: "My journey",
+      title: "Experience",
+      description:
+        "From operations and data management to full stack development: each step added process, business and product insight to my work as a developer.",
+      education: "Education",
+      items: {
+        globo: {
+          period: "Aug 2026 — present",
+          role: "Data Science Intern",
+          desc: "Working with multidisciplinary teams, applying data, technology and analysis to support processes, generate insights and contribute to digital solutions.",
+          tags: ["Data Science", "Analytics", "Insights"],
+        },
+        bree: {
+          period: "Sep 2023 — Jul 2026",
+          role: "Full Stack Developer & Data Analyst",
+          desc: "Building and supporting e-commerce systems, managing databases, reporting on campaign and sales performance, automating internal processes and supporting information security.",
+          tags: ["Full Stack", "E-commerce", "Databases", "Automation"],
+        },
+        saudar: {
+          period: "Aug 2022 — Aug 2023",
+          role: "Operations & Systems Coordinator",
+          desc: "Operations and systems management at a healthcare clinic: reports and KPIs, billing, document control and optimization of internal workflows.",
+          tags: ["Operations", "KPIs", "Healthcare"],
+        },
+        cartao: {
+          period: "Aug 2019 — Jul 2022",
+          role: "Operations & Process Analyst",
+          desc: "Process organization and data control, with spreadsheets and management reports, tracking of sales metrics and support for customer service and sales teams.",
+          tags: ["Processes", "Reporting", "Metrics"],
+        },
+      },
+      edu: {
+        period: "in progress · graduating in 2028",
+        role: "Bachelor's in Computer Science",
+      },
     },
 
     skills: {
       eyebrow: "Take a look at my",
       title: "Skills",
       description:
-        "I have hands-on experience with web and full stack development, using technologies such as HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js, Express, PHP, Python, Java, MySQL, Supabase, Tailwind CSS, Bootstrap, Git, GitHub and Figma. I'm also deepening my knowledge in Data Science, Power BI, AI, UX/UI and architecture best practices, aiming to build functional, responsive, well-structured applications driven by user experience.",
+        "I have hands-on experience with web, mobile and full stack development, using technologies such as Java, Spring Boot, Spring Security, HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js, Express, PHP, Python, MySQL, PostgreSQL, Supabase, Docker, Tailwind CSS, Bootstrap, Git, GitHub and Figma. I work with REST APIs, microservices, CI/CD and secure development practices (OWASP, SAST, DAST and threat modeling), as well as Data Science, Power BI, AI and UX/UI, aiming to build functional, secure, well-structured applications driven by user experience.",
       softTitle: "Soft skills",
       soft: {
         communication: "Communication",
@@ -419,6 +510,8 @@ window.I18N = {
         creativity: "Creativity",
         selfLearning: "Self-learning",
         productVision: "Product vision",
+        attention: "Attention to detail",
+        squad: "Squad teamwork",
         continuousLearning: "Continuous learning",
       },
     },
@@ -518,6 +611,7 @@ window.I18N = {
         saasCrm: "SaaS • CRM",
         appPwa: "App • PWA",
         appMultiplayer: "App • Multiplayer",
+        appDevotional: "App • Devotional",
       },
       items: {
         bandeirantes: {
@@ -566,6 +660,9 @@ window.I18N = {
           title: "Find the Impostor",
           desc: "Online multiplayer deduction game: every player gets a question, but the impostor gets a different one and has to blend in. From 3 to 8 players, rooms with a unique code and real-time secret voting.",
         },
+        alianca: {
+          desc: "App for Christian couples to nurture their marriage through prayer: a daily Word, a shared weekly action, devotional plans to go through together and the full Bible with narration. Free and ad-free.",
+        },
       },
     },
 
@@ -573,17 +670,17 @@ window.I18N = {
       eyebrow: "Continuous learning",
       title: "Certificates",
       description:
-        "A collection of certificates and credentials focused on Cloud, React, Node and Data.",
+        "A collection of certificates and credentials focused on Java Back-End, Security, React and Data.",
       filters: {
         all: "All",
-        cloud: "Cloud",
+        security: "Security",
         dev: "Dev",
         data: "Data",
       },
       view: "View credential",
       stats: {
         total: "Total",
-        cloud: "Cloud",
+        security: "Security",
         dev: "Dev",
         data: "Data",
       },
@@ -594,6 +691,7 @@ window.I18N = {
         set2024: "Sep 2024",
         jan2025: "Jan 2025",
         jun2025: "Jun 2025",
+        nov2026: "Nov 2026",
       },
       tags: {
         fullstack: "Full Stack",
@@ -610,17 +708,25 @@ window.I18N = {
         uiux: "UI/UX",
         design: "Design",
         web: "Web",
+        java: "Java",
+        security: "Security",
+        appsec: "AppSec",
+        pentest: "Pentest",
+        spring: "Spring Boot",
+        api: "REST API",
       },
       items: {
+        javaBackend: "Java Back-End Development Career",
+        appsec: "AppSec: Secure Application Development",
+        springSecurity: "Java with Spring Security",
+        springBoot: "Java and Spring Boot",
+        cyber: "Cybersecurity Track",
         xp: "XP Inc. - Full Stack Developer",
         angular: "Potência Tech Angular Developer",
         dataScience: "Potência Tech | Data Science",
-        santander: "Santander 2025 - Front-End",
-        az204: "Bootcamp Microsoft Certification Challenge #2 AZ-204",
         aiFundamentals: "Artificial Intelligence Fundamentals Program",
         pythonBackend: "Python Backend Developer Program",
         uiux: "UI/UX Designer Program",
-        pythonData: "Python for Data Scientists",
       },
     },
 
